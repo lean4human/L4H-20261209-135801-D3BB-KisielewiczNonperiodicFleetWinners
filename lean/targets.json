@@ -24,6 +24,30 @@
           "value": "第 7.3 节的周期船队在模 4 的两个奇数剩余类上分别达到稳定的胜负差。本题问，对于一对固定的非周期船队，仅改变窗口边长能否让严格胜者无限次易主，并使结果序列没有任何最终周期。"
         }
       },
+      "review": {
+        "boundary_cases": "The target enforces positive sides with max 1 B, which makes cutoffs zero and one equivalent. Draws add zero to the margin and equal winning probabilities give outcome zero.",
+        "correspondence": {
+          "conclusion": "One pair has unbounded strict wins by each fleet and a mismatch beyond every cutoff for each positive proposed outcome period.",
+          "correspondence": "Both strict signs occur arbitrarily late exactly when there are infinitely many strict reversals after zero outcomes are omitted. Eventual periodicity is tested with zero outcomes retained.",
+          "definitions": "Section 1 defines fleets and independent uniform shifts. Section 7.2 gives whole-cube containment for positive integer sides. The margin is the signed comparison summed over all ordered shift pairs, and the outcome is its sign.",
+          "hypotheses": "Fix dimension three and base zero. Each origin set must give a partition of the integer lattice by discrete cubes and have a trivial translation stabilizer.",
+          "reviewer": "site-review-ELDZF_BqlSn-dE5TyioXlLYvcYiwpcQlkHrgzfdrlhE",
+          "scope": "A single three-dimensional example at base zero answers the existential question. The periodic-code subquestions in Problem 4 have separate objectives and quantifiers.",
+          "source_statement": "The final paragraph of §8, Problem 4, printed page 29 of arXiv:2611.09844v1, asks whether two fixed nonperiodic fleets at a fixed base point can have infinitely many strict winner changes and an outcome sequence with no eventual period."
+        },
+        "dependencies": "The frozen target defines tilings, stabilizers and scoring using Mathlib. The pinned TrureTuring theorem is evidence for the separate affirmative proof submission.",
+        "domains": "Origins have three integer coordinates and shifts have three Boolean coordinates. Window sides and proposed periods are positive integers.",
+        "evidence": {
+          "audit_sha256": "00d159699d7594f3236baa8830d1faeb14177e2fff241d3bc03a37dbe51d5b2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9251b33ba3ad331c4b4ebfe5154d2c5e60f370784ee1eb78df6ada264fd3230"
+        },
+        "nonvacuity": "Each fleet of the asserted pair covers the whole lattice. The same pair has both strict signs beyond every cutoff and defeats every positive candidate period.",
+        "preparer": "site-publication-096a23eab7e4245ca1f5860a7715476cc413706c",
+        "reviewer": "site-review-ELDZF_BqlSn-dE5TyioXlLYvcYiwpcQlkHrgzfdrlhE",
+        "source_sha256": "4f2310b521ac11b564bf9d3713315dce4963db5a29398e1ec3952305545340a3",
+        "target_digest": "c7e0fd10649557c3643cffb1db382c45bae4d0e50cd922bcabe4a1ee03f200a3"
+      },
       "source": {
         "authors": [
           "Andrzej P. Kisielewicz"
@@ -34,7 +58,7 @@
         "revision": "096a23eab7e4245ca1f5860a7715476cc413706c",
         "sha256": "4f2310b521ac11b564bf9d3713315dce4963db5a29398e1ec3952305545340a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7e0fd10649557c3643cffb1db382c45bae4d0e50cd922bcabe4a1ee03f200a3"
     }
   }
