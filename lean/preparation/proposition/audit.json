@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative coordinates are included. Origin plus one is inside its coordinate interval and origin plus two is outside.",
+      "clause": "unique-cover",
+      "conclusion": "Existence covers the whole lattice, and uniqueness gives pairwise disjointness of the translated cells.",
+      "definitions": "The half-open integer interval from an origin coordinate to that coordinate plus two has exactly offsets zero and one. The three coordinate conditions define the translated discrete cube.",
+      "dependencies": "Origin is the product of three integer types. Covers and UniqueCover use integer order, membership and unique existence.",
+      "hypotheses": "The existential proposition requires UniqueCover for both origin sets, giving a partition for each fleet.",
+      "nonvacuity": "Each fleet must cover the zero point and every other lattice point, so the empty set cannot satisfy this condition.",
+      "quantifiers": "For each point of the whole integer lattice there is exactly one origin in each fleet that covers that point.",
+      "scope_and_credit": "The fleet partition is from Kisielewicz §1, printed page 1, instantiated in dimension three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero translation satisfies the consequent. Negative displacements and translations along a single coordinate are included.",
+      "clause": "nonperiodic-fleets",
+      "conclusion": "Every preserving displacement has all three components zero, so both fixed fleets have trivial translation stabilizers.",
+      "definitions": "Translation adds the displacement components to the origin coordinates. Pointwise membership equivalence expresses equality between the translated and original sets.",
+      "dependencies": "This clause uses integer addition and set membership on Origin and is independent of the window and side.",
+      "hypotheses": "The implication applies to preserving translations, and each of the two origin sets must satisfy it.",
+      "nonvacuity": "Zero always satisfies the preservation antecedent. Every putative nonzero period is ruled out by the consequent.",
+      "quantifiers": "The test ranges over all three integer components of a translation and all integer origins.",
+      "scope_and_credit": "Kisielewicz asks about nonperiodic fleets in §8, Problem 4, printed page 29. The frozen manuscript states the trivial-stabilizer convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side one each axis interval contains the shifted origin coordinate alone. Even sides remain in the outcome domain.",
+      "clause": "window-score",
+      "conclusion": "Filtering the product by fleet membership counts each fully contained unit cube exactly once.",
+      "definitions": "Each Boolean is mapped to zero or one. The score counts fleet origins in the product of the three integer intervals from that bit inclusive to the bit plus the side exclusive.",
+      "dependencies": "The count uses finite integer Ico intervals, finite-set products and classical filtering by set membership.",
+      "hypotheses": "The base point is fixed at zero. Whole-cube containment requires each origin coordinate to be at least the shift and that coordinate plus one to be at most the shift plus the side.",
+      "nonvacuity": "The count is finite at every positive side despite the infinite fleet. The shift space contains all eight allowed shifts.",
+      "quantifiers": "The score takes a natural side and any shift in the three Boolean coordinates. The target obligations use the full positive side domain.",
+      "scope_and_credit": "Kisielewicz defines scores in §1 and the positive integer side and containment inequality in §7.2, printed page 26. Base zero fixes a coordinate origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal scores contribute zero. Each pair has probability one sixty-fourth, so the sign of the sum agrees with the sign of the difference of win probabilities.",
+      "clause": "win-margin",
+      "conclusion": "Each term is one for a first-fleet win, minus one for a second-fleet win and zero for a draw. The sum is the win-count difference.",
+      "definitions": "The product of shift types gives the product of the uniform shift spaces. The integer score difference is positive exactly when the first score is higher.",
+      "dependencies": "The sum uses the finite product type and casts the two natural scores to integers before subtraction and sign.",
+      "hypotheses": "The two scores use the same side, the first fleet gets the first shift, and the second fleet gets the second shift.",
+      "nonvacuity": "The two eight-element shift spaces retain all multiplicities even when several shifts give the same score.",
+      "quantifiers": "At each side the sum ranges over all 64 ordered pairs of the eight independent shifts.",
+      "scope_and_credit": "The comparison rule comes from Kisielewicz §1, printed page 2, and the signed balance is displayed in §7.3, printed page 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual draws contribute zero to the margin. Equal positive counts of wins and losses may also give a zero margin.",
+      "clause": "outcome-sign",
+      "conclusion": "The sign records which fleet has the larger win probability, with zero recording equality of those probabilities.",
+      "definitions": "The outer integer sign sends positive margins to one, negative margins to minus one, and zero to zero.",
+      "dependencies": "The outcome depends on the local margin and integer sign. Its arguments range over the full positive side domain in the obligations.",
+      "hypotheses": "The margin measures the first fleet’s win count less the second fleet’s under the independent uniform choices.",
+      "nonvacuity": "The two strict signs distinguish strict winners from equal win probabilities, so a zero margin cannot witness a strict win.",
+      "quantifiers": "For each side the same fixed ordered pair has a single outcome given by the sign of its margin.",
+      "scope_and_credit": "Kisielewicz §7.3 distinguishes a zero balance from an individual draw, and Problem 4 counts strict reversals between opposite nonzero signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cutoff zero has the same effect as cutoff one. The two witnessing sides are distinct because their outcome values differ.",
+      "clause": "unbounded-strict-wins",
+      "conclusion": "Both strict signs occur arbitrarily late. After zero outcomes are omitted, this is equivalent to infinitely many changes between the two strict winners.",
+      "definitions": "The equalities use signs one and minus one in the same ordered comparison. The maximum of one and the cutoff keeps the witnessing sides positive.",
+      "dependencies": "This clause uses the local UniqueCover, TrivialStabilizer and outcome definitions and the natural lower bound on each side.",
+      "hypotheses": "Both sets have unique cover and trivial stabilizers. The strict wins refer to those same fleets and the same zero base point.",
+      "nonvacuity": "Any comparison with finitely many strict wins by either fleet fails the universal cutoff condition.",
+      "quantifiers": "The two sets are chosen before the cutoffs. For each cutoff there are two sides at or beyond the cutoff with opposite outcomes.",
+      "scope_and_credit": "The reversal requirement is from Kisielewicz §8, Problem 4, final paragraph. The fixed three-dimensional pair at base zero answers the existential question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period one is included and period zero is excluded. Both compared sides are positive. The mismatch can involve a zero outcome.",
+      "clause": "no-eventual-period",
+      "conclusion": "A mismatch for each period and cutoff is precisely the logical negation of eventual periodicity on the full outcome sequence.",
+      "definitions": "Eventual periodicity would give a positive period and a cutoff after which each outcome agrees with the outcome one period later.",
+      "dependencies": "The mismatch compares integer outcomes at natural arguments. The lower bound max 1 B implements the positive domain.",
+      "hypotheses": "The period is positive and the same fixed pair and zero base point determine the outcomes at both sides.",
+      "nonvacuity": "Both period and cutoff are arbitrary, so an early mismatch or the failure of one chosen period is insufficient.",
+      "quantifiers": "For every positive period and every cutoff there is a side at or beyond the cutoff where shifting by that period changes the outcome.",
+      "scope_and_credit": "This is the second simultaneous requirement in Kisielewicz §8, Problem 4, final paragraph. The pinned TrureTuring declaration proves it for the pair that also has both strict wins.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9251b33ba3ad331c4b4ebfe5154d2c5e60f370784ee1eb78df6ada264fd3230",
+  "repository": "lean4human/L4H-20261209-135801-D3BB-KisielewiczNonperiodicFleetWinners",
+  "reviewer_operation": "site-review-ELDZF_BqlSn-dE5TyioXlLYvcYiwpcQlkHrgzfdrlhE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses bind the frozen manuscript and Target to the whole existential question posed in §8, Problem 4, final paragraph. The audit covers the lattice partition, trivial stabilizers, fixed base and independent shifts, complete containment, both strict winners arbitrarily late, and failure of eventual periodicity on the full positive side domain. Dimension three and base zero give a witness for the existential question. The other questions on periodic fleet codes in §8 concern separate propositions.",
+  "source_digest": "4f2310b521ac11b564bf9d3713315dce4963db5a29398e1ec3952305545340a3",
+  "target_id": "proposition"
+}
