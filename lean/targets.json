@@ -31,11 +31,11 @@
         "locator": "arXiv:2611.09844v1, §8, Problem 4, final paragraph, beginning “For nonperiodic fleets, the polynomial argument is no longer available” (printed p. 29).",
         "path": "README.md",
         "prior_credit": "Kisielewicz posed the nonperiodic question in §8. The TrureTuring contributors give an affirmative answer in KisielewiczFleetWinners.exists_nonperiodic_fleets for a fixed pair in dimension three at base zero, with outcomes indexed by all positive integer window sides.",
-        "revision": "096a23eab7e4245ca1f5860a7715476cc413706c",
-        "sha256": "4f2310b521ac11b564bf9d3713315dce4963db5a29398e1ec3952305545340a3"
+        "revision": "ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
+        "sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf"
       },
       "state": "preparing",
-      "target_digest": "c7e0fd10649557c3643cffb1db382c45bae4d0e50cd922bcabe4a1ee03f200a3"
+      "target_digest": "692cac5e7f2797445ae486416040a6dd2731fb4a85788f995d896937789e86cb"
     }
   }
 }
