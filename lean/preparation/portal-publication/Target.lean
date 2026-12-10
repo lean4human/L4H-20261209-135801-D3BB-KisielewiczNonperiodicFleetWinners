@@ -19,8 +19,8 @@ def KisielewiczFleetGame.axis (a : ℕ) (s : Bool) : Finset ℤ :=
 def KisielewiczFleetGame.box (a : ℕ) (s : Shift) : Finset Origin :=
   (axis a s.1) ×ˢ ((axis a s.2.1) ×ˢ (axis a s.2.2))
 
-/-- The number of closed unit cubes contained in the shifted window of side a. -/
 open Classical in
+/-- The number of closed unit cubes contained in the shifted window of side a. -/
 noncomputable def KisielewiczFleetGame.score (F : Set Origin) (a : ℕ) (s : Shift) : ℕ :=
   ((box a s).filter (· ∈ F)).card
 
