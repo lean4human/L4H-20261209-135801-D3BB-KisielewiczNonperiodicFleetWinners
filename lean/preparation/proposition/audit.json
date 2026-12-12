@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The origin and its successor in each coordinate are included. Negative origins and lattice points are in the domain.",
+      "clause": "lattice-partition",
+      "conclusion": "Existence rules out gaps in the discrete cells and unique existence rules out overlapping cells.",
+      "definitions": "Over integer coordinates, an interval from an origin coordinate up to its value plus two, excluding the latter, admits exactly offsets zero and one.",
+      "dependencies": "The Origin abbreviation specifies integer triples. Cover uses coordinate comparisons, and UniqueCover also uses membership and unique existence.",
+      "hypotheses": "A covering origin must belong to the fleet and satisfy the three coordinate constraints on the same lattice point.",
+      "nonvacuity": "A set of origins with even coordinates gives a lattice partition and shows the cover condition itself is satisfiable.",
+      "quantifiers": "Each of the two origin sets covers every point of the entire integer lattice in dimension three exactly once.",
+      "scope_and_credit": "Kisielewicz gives the partition of the integer lattice on printed page one. Passing from closed cubes to their origins preserves that partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero translation always preserves membership. Each coordinate of the tested vector can be negative, zero or positive.",
+      "clause": "nonperiodic-fleets",
+      "conclusion": "Every preserving translation has all three coordinates zero, so both witnesses are nonperiodic.",
+      "definitions": "The membership equivalence in TrivialStabilizer means precisely that translation sends the origin set onto itself.",
+      "dependencies": "Preservation depends on coordinatewise integer addition and equivalence of membership in the origin set.",
+      "hypotheses": "The implication takes exact preservation as its premise and the final target imposes the predicate on both fleets.",
+      "nonvacuity": "The empty lattice subset is invariant under every translation and fails the condition. The independent coverage condition also excludes that subset.",
+      "quantifiers": "For each fleet, the predicate tests every integer translation vector and compares membership at all lattice points.",
+      "scope_and_credit": "The last paragraph of Problem Four asks for nonperiodic fleets. Trivial stabilizers meet this requirement and in particular exclude the four-periodic realizations discussed earlier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cube touching the window boundary counts when all its points are inside. At side one the box consists of a single candidate origin for each shift.",
+      "clause": "window-and-shifts",
+      "conclusion": "The cardinality of the filtered box is the number of contained fleet cubes since every origin identifies one such cube.",
+      "definitions": "Three Boolean components, each mapped to zero or one, represent the eight possible shifts. The box is the product of three axis intervals.",
+      "dependencies": "Shift, bit, axis and box determine the candidate origins. The enclosing target uses the resulting scores to compare all independent shift pairs.",
+      "hypotheses": "The base point is fixed at zero and the side is positive. A closed unit cube contributes exactly when it is fully contained in the shifted closed window.",
+      "nonvacuity": "The box has finitely many candidates for every side. The score is defined for arbitrary origin sets by classical membership filtering.",
+      "quantifiers": "For every applicable positive integer side and each shift, the score counts all origins of that fleet that meet the containment condition.",
+      "scope_and_credit": "Printed pages one and two give the score and independent shifts. Section Seven subsection Two gives the variable side convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An origin at the lower face is included. An origin one unit below the upper face is included and an origin on that upper face is excluded.",
+      "clause": "containment-bounds",
+      "conclusion": "The upper bound on the origin is exactly one unit below the window's upper face. For integer origins this is equivalent to a strict upper bound at that face.",
+      "definitions": "An axis is an integer half-open finset interval from the shift coordinate to that coordinate plus the window side.",
+      "dependencies": "The product of the three axis intervals enforces all coordinate bounds. The score subsequently filters the product by fleet membership.",
+      "hypotheses": "The unit cube has side one and integer origins, and the enclosing window is closed and anchored at the shift from base zero.",
+      "nonvacuity": "A positive side gives at least one candidate integer point in each axis interval. The period and reversal witnesses are bounded below by one.",
+      "quantifiers": "The containment inequalities must hold simultaneously in all three coordinates of every counted origin.",
+      "scope_and_credit": "The containment relation on printed page twenty-six applies coordinate by coordinate to every integer origin of a closed unit cube.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied scores give zero summands. For any positive even side, Proposition Seven point One gives the same score for every shift and fleet.",
+      "clause": "signed-margin",
+      "conclusion": "The sum gives wins for the first fleet minus wins for the second fleet, with equal weights before normalization.",
+      "definitions": "Each term is the integer sign of the first score minus the second score, yielding one for a win, negative one for a loss, and zero for a draw.",
+      "dependencies": "The scores are cast to integers before subtraction, preserving a negative difference when the second score exceeds the first.",
+      "hypotheses": "The two uniformly sampled shifts are independent and both scores use the same fixed base and side length.",
+      "nonvacuity": "There are sixty-four ordered pairs, so the common probability denominator is positive and the difference of winning counts preserves the direction of the probability comparison.",
+      "quantifiers": "The finite sum runs over all ordered pairs of shifts, using the first for the first fleet and the second for the second fleet.",
+      "scope_and_credit": "The independent comparison on printed page two and the balance formula in Section Seven subsection Three use this direction of comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero outcome may occur even if individual comparisons have strict winners. Each zero outcome stays in the sequence used to test eventual periodicity.",
+      "clause": "three-valued-outcome",
+      "conclusion": "The first fleet wins exactly for positive outcome and the second for negative outcome. Zero outcome means equal winning probabilities.",
+      "definitions": "The integer sign of the margin takes three values representing a strict win for either fleet or equality of their winning probabilities.",
+      "dependencies": "The outcome depends on the signed finite margin and the integer sign function. The final target compares these outcomes at different indices.",
+      "hypotheses": "The margin uses the same two fleets, side length, base and independent shift choices as specified for the score comparisons.",
+      "nonvacuity": "Taking the sign preserves both strict winner cases and equality. Even sides supply defined zero outcomes under the paper's counting identity.",
+      "quantifiers": "For every positive side and fixed pair, the outcome is computed after summing comparisons for that side.",
+      "scope_and_credit": "Printed page two defines beating using the two winning probabilities. Section Seven distinguishes equal balances from individual draws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff of zero in Lean imposes the same bound as cutoff one. Opposite sign conditions force the two sides to be distinct.",
+      "clause": "fixed-pair-and-strict-reversals",
+      "conclusion": "Both signs occur arbitrarily far out. With zeros omitted, finitely many sign changes would force all sufficiently late nonzero outcomes to have one sign.",
+      "definitions": "Each witnessing side is bounded below by the maximum of one and the natural cutoff. A strict win is an outcome equal to one or negative one.",
+      "dependencies": "The conclusion uses the cover and stabilizer predicates for both witnesses and the outcome of the same signed comparison for both sides.",
+      "hypotheses": "Both origin sets tile the lattice and have trivial stabilizers. The same pair and base remain in use for all cutoffs and period tests.",
+      "nonvacuity": "The universal cutoff excludes any finite collection of witnesses. The pinned existence theorem provides a single pair before the cutoff is chosen.",
+      "quantifiers": "The existential pair is chosen before the universal cutoff. At every cutoff there is a separate positive side witness for each strict sign.",
+      "scope_and_credit": "The final paragraph of Problem Four asks for infinitely many strict changes of winner. Its reversal convention omits zero balances when counting changes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period one is tested and period zero is excluded. Both the original index and the index obtained by adding a positive period belong to the sequence.",
+      "clause": "failure-of-eventual-periodicity",
+      "conclusion": "The mismatch for every period and cutoff rules out eventual periodicity for the entire outcome sequence.",
+      "definitions": "An eventual period would require equality at all positive indices from some cutoff onward. The displayed witnesses negate that condition.",
+      "dependencies": "The comparison applies inequality to the outcomes defined above. The second index is the first plus the period, with no change to either fleet.",
+      "hypotheses": "The fixed pair from the outer existential supplies the same game at both indices. The period is positive and all side indices are positive.",
+      "nonvacuity": "Infinite strict reversals can occur in a periodic sequence. The mismatch clause excludes any eventual period, including ones compatible with infinitely many reversals.",
+      "quantifiers": "For each positive proposed period and every cutoff, there must be one index at or above the cutoff with unequal outcomes one proposed period apart.",
+      "scope_and_credit": "Kisielewicz asks for failure of eventual periodicity in the same question as infinite strict reversals. The pinned proof addresses the conjunction for one pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b121536f0c1fccb878a36a4fd7eb52e6128130d34f983ad6798876b6d8a052a",
+  "repository": "lean4human/L4H-20261209-135801-D3BB-KisielewiczNonperiodicFleetWinners",
+  "reviewer_operation": "site-review-1HjwPmsHLCZJepo-9VYTxaiSFPlczn3f_s6UzImcQp4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Problem Four supplies both requirements for one fixed pair of nonperiodic fleets at a fixed base. Printed pages one and two define the lattice partition, scores and independent uniform comparison. Section Seven specifies positive integer sides, closed-cube containment, signed margins and the treatment of zeros. The eight anchors record the lattice partition, nonperiodicity, window and shifts, coordinate containment, margin, outcome values, infinite strict reversals, and the absence of all eventual periods. All positive sides enter the period comparison. Dimension three and base zero give a valid witness scope for the existential source question. The preceding paragraphs ask separate questions about periodic fleets.",
+  "source_digest": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf",
+  "target_id": "proposition"
+}
