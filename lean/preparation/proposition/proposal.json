@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A fleet is a set \\(F\\subseteq\\mathbb Z^3\\) of cube origins for which the translates \\(t+\\{0,1\\}^3\\), \\(t\\in F\\), partition \\(\\mathbb Z^3\\).",
+      "id": "lattice-partition",
+      "lean_fragment": "def KisielewiczFleetGame.Covers (origin point : Origin) : Prop :=\n  (origin.1 ≤ point.1 ∧ point.1 < origin.1 + 2) ∧\n  (origin.2.1 ≤ point.2.1 ∧ point.2.1 < origin.2.1 + 2) ∧\n  (origin.2.2 ≤ point.2.2 ∧ point.2.2 < origin.2.2 + 2)\n\ndef KisielewiczFleetGame.UniqueCover (F : Set Origin) : Prop :=\n  ∀ point, ∃! origin, origin ∈ F ∧ Covers origin point",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fleet is nonperiodic if its only translation preserving \\(F\\) is the zero translation.",
+      "id": "nonperiodic-fleets",
+      "lean_fragment": "def KisielewiczFleetGame.TrivialStabilizer (F : Set Origin) : Prop :=\n  ∀ dx dy dz : ℤ, (∀ x y z : ℤ,\n    ((x + dx, y + dy, z + dz) ∈ F ↔ (x, y, z) ∈ F)) →\n    dx = 0 ∧ dy = 0 ∧ dz = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer side length \\(a\\), the score of \\(F\\) at shift \\(\\varepsilon\\in E_3=\\{0,1\\}^3\\) is\n\\[\nN_a(F,\\varepsilon)=\\#\\{t\\in F: [0,1]^3+t\\subseteq [0,a]^3+\\varepsilon\\}.\n\\]\nFor two fleets \\(F,G\\), choose their shifts \\(\\varepsilon,\\delta\\) independently and uniformly from \\(E_3\\).",
+      "id": "window-and-shifts",
+      "lean_fragment": "abbrev KisielewiczFleetGame.Shift := Bool × Bool × Bool\n\nopen KisielewiczFleetGame\n\ndef KisielewiczFleetGame.bit (b : Bool) : ℤ := if b then 1 else 0\n\ndef KisielewiczFleetGame.axis (a : ℕ) (s : Bool) : Finset ℤ :=\n  Ico (bit s) (bit s + (a : ℤ))\n\ndef KisielewiczFleetGame.box (a : ℕ) (s : Shift) : Finset Origin :=\n  (axis a s.1) ×ˢ ((axis a s.2.1) ×ˢ (axis a s.2.2))\n\nopen Classical in\n/-- The number of closed unit cubes contained in the shifted window of side a. -/\nnoncomputable def KisielewiczFleetGame.score (F : Set Origin) (a : ℕ) (s : Shift) : ℕ :=\n  ((box a s).filter (· ∈ F)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All side lengths are positive integers, and the fleets and the base point stay fixed as the side length varies. A cube is counted precisely when its origin satisfies \\(\\varepsilon_i\\le t_i<\\varepsilon_i+a\\) for every coordinate \\(i\\).",
+      "id": "containment-bounds",
+      "lean_fragment": "def KisielewiczFleetGame.axis (a : ℕ) (s : Bool) : Finset ℤ :=\n  Ico (bit s) (bit s + (a : ℤ))\n\ndef KisielewiczFleetGame.box (a : ℕ) (s : Shift) : Finset Origin :=\n  (axis a s.1) ×ˢ ((axis a s.2.1) ×ˢ (axis a s.2.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two fleets \\(F,G\\), choose their shifts \\(\\varepsilon,\\delta\\) independently and uniformly from \\(E_3\\). Over the 64 ordered pairs of shifts, let \\(\\Delta_a(F,G)\\) be the number with \\(N_a(F,\\varepsilon)>N_a(G,\\delta)\\) minus the number with \\(N_a(F,\\varepsilon)<N_a(G,\\delta)\\).",
+      "id": "signed-margin",
+      "lean_fragment": "noncomputable def KisielewiczFleetGame.margin (F G : Set Origin) (a : ℕ) : ℤ :=\n  ∑ e : Shift × Shift, Int.sign ((score F a e.1 : ℤ) - (score G a e.2 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(O_a(F,G)=\\operatorname{sgn}(\\Delta_a(F,G))\\), so \\(1\\) and \\(-1\\) indicate a strict win for \\(F\\) and \\(G\\), respectively, and \\(0\\) indicates equal win probabilities.",
+      "id": "three-valued-outcome",
+      "lean_fragment": "noncomputable def KisielewiczFleetGame.outcome (F G : Set Origin) (a : ℕ) : ℤ :=\n  Int.sign (margin F G a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist two fixed nonperiodic fleets \\(F,G\\) such that each is the strict winner at arbitrarily large side lengths and the sequence \\((O_a(F,G))_{a\\ge1}\\) is not eventually periodic? Equivalently, for every integer cutoff \\(B\\ge1\\), both strict wins occur among side lengths at least \\(B\\),",
+      "id": "fixed-pair-and-strict-reversals",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ F G : Set Origin,\n    UniqueCover F ∧ UniqueCover G ∧ TrivialStabilizer F ∧ TrivialStabilizer G ∧\n    (∀ B : ℕ, ∃ a b : ℕ, max 1 B ≤ a ∧ max 1 B ≤ b ∧\n      outcome F G a = 1 ∧ outcome F G b = -1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for every positive integer \\(P\\) and every such \\(B\\) there is a side length \\(c\\ge B\\) with \\(O_{c+P}(F,G)\\ne O_c(F,G)\\).",
+      "id": "failure-of-eventual-periodicity",
+      "lean_fragment": "    (∀ P : ℕ, 0 < P → ∀ B : ℕ, ∃ c : ℕ, max 1 B ≤ c ∧\n      outcome F G (c + P) ≠ outcome F G c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a fixed pair in dimension three at base zero. Each fleet must strictly win at arbitrarily large positive integer sides. The full sequence, including outcomes with equal winning probabilities, must fail every proposed eventual period.",
+      "credit": "Andrzej P. Kisielewicz posed the question in the final paragraph of Problem Four on printed page twenty-nine. The Trureturing contributors gave an affirmative Lean proof for one pair of three-dimensional fleets at base zero.",
+      "motivation": "For the four-periodic fleets studied by Kisielewicz, the winning margin eventually becomes constant within each of the two odd residue classes modulo four. The author asks what can happen for a fixed pair of nonperiodic fleets when the window side grows.",
+      "statement": "Work in dimension three with base point \\(0\\). A fleet is a set \\(F\\subseteq\\mathbb Z^3\\) of cube origins for which the translates \\(t+\\{0,1\\}^3\\), \\(t\\in F\\), partition \\(\\mathbb Z^3\\). The fleet is nonperiodic if its only translation preserving \\(F\\) is the zero translation.\n\nFor every positive integer side length \\(a\\), the score of \\(F\\) at shift \\(\\varepsilon\\in E_3=\\{0,1\\}^3\\) is\n\\[\nN_a(F,\\varepsilon)=\\#\\{t\\in F: [0,1]^3+t\\subseteq [0,a]^3+\\varepsilon\\}.\n\\]\nFor two fleets \\(F,G\\), choose their shifts \\(\\varepsilon,\\delta\\) independently and uniformly from \\(E_3\\). Over the 64 ordered pairs of shifts, let \\(\\Delta_a(F,G)\\) be the number with \\(N_a(F,\\varepsilon)>N_a(G,\\delta)\\) minus the number with \\(N_a(F,\\varepsilon)<N_a(G,\\delta)\\). Set \\(O_a(F,G)=\\operatorname{sgn}(\\Delta_a(F,G))\\), so \\(1\\) and \\(-1\\) indicate a strict win for \\(F\\) and \\(G\\), respectively, and \\(0\\) indicates equal win probabilities.\n\nDo there exist two fixed nonperiodic fleets \\(F,G\\) such that each is the strict winner at arbitrarily large side lengths and the sequence \\((O_a(F,G))_{a\\ge1}\\) is not eventually periodic? Equivalently, for every integer cutoff \\(B\\ge1\\), both strict wins occur among side lengths at least \\(B\\), and for every positive integer \\(P\\) and every such \\(B\\) there is a side length \\(c\\ge B\\) with \\(O_{c+P}(F,G)\\ne O_c(F,G)\\).",
+      "title": "Can nonperiodic cube fleets reverse winners infinitely often without eventual periodicity?"
+    },
+    "zh": {
+      "contribution": "冻结目标把维数固定为三，基点固定为零。要求同一对船队各自都在任意大的正整数边长严格胜出，且保留胜率相等项的完整结果序列没有最终周期。",
+      "credit": "安杰伊·基谢列维奇在论文印刷页第二十九页的问题四末段提出原问。Trureturing 贡献者随后以一对三维非周期船队和零基点给出了肯定的 Lean 证明。",
+      "motivation": "基谢列维奇研究的四周期船队，其胜负差在模四的两个奇数剩余类上分别达到稳定值。作者接着问，固定一对非周期船队并增大窗口边长时，胜负会怎样变化。",
+      "statement": "在三维中固定基点为 \\(0\\)。一个立方体船队由一组原点 \\(F\\subseteq\\mathbb Z^3\\) 给定，其中各平移 \\(t+\\{0,1\\}^3\\)（\\(t\\in F\\)）构成 \\(\\mathbb Z^3\\) 的一个划分。若保持 \\(F\\) 的平移只有零平移，则称该船队非周期。\n\n对每个正整数边长 \\(a\\) 和位移 \\(\\varepsilon\\in E_3=\\{0,1\\}^3\\)，定义 \\(F\\) 的得分为\n\\[\nN_a(F,\\varepsilon)=\\#\\{t\\in F: [0,1]^3+t\\subseteq [0,a]^3+\\varepsilon\\}.\n\\]\n比较两个船队 \\(F,G\\) 时，各自的位移 \\(\\varepsilon,\\delta\\) 从 \\(E_3\\) 独立、均匀选取。在 64 个有序位移对中，以 \\(N_a(F,\\varepsilon)>N_a(G,\\delta)\\) 的对数减去 \\(N_a(F,\\varepsilon)<N_a(G,\\delta)\\) 的对数，所得差值记为 \\(\\Delta_a(F,G)\\)。令 \\(O_a(F,G)=\\operatorname{sgn}(\\Delta_a(F,G))\\)。结果 \\(1\\) 和 \\(-1\\) 分别表示 \\(F\\) 和 \\(G\\) 严格胜出，\\(0\\) 表示两者胜率相等。\n\n是否存在这样一对固定的非周期船队 \\(F,G\\)，使得两者各自在任意大的边长都能严格胜出，而且结果序列 \\((O_a(F,G))_{a\\ge1}\\) 不具有最终周期？等价地，对每个整数下界 \\(B\\ge1\\)，在不小于 \\(B\\) 的边长中，两个船队都至少严格胜出一次，并且对每个正整数 \\(P\\) 和每个这样的 \\(B\\)，都存在边长 \\(c\\ge B\\) 使 \\(O_{c+P}(F,G)\\ne O_c(F,G)\\)。",
+      "title": "非周期立方体船队的胜者能否无限次易主，且结果序列无最终周期？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135801-D3BB-KisielewiczNonperiodicFleetWinners",
+  "review_scope": {
+    "boundary_cases": "The lower face is included and a unit cube may touch the upper face. The minimum side is one. Even sides are included with zero outcome by Proposition Seven point One. A zero outcome may also reflect cancellation between wins and losses.",
+    "correspondence": {
+      "conclusion": "One pair has a strict win for each fleet at or above every cutoff and, for every positive period and cutoff, has a mismatch at or above that cutoff.",
+      "correspondence": "Equal weights on ordered shift pairs identify the sign of the signed margin with the comparison of winning probabilities. With zero outcomes omitted, infinitely many strict reversals are equivalent to both signs occurring arbitrarily far out. The period test retains all sides.",
+      "definitions": "A fleet is represented by its integer origins with exact lattice coverage. Nonperiodicity follows from trivial translation stabilizers. The score counts fully contained closed cubes. The outcome records the sign of the difference of the two winning counts.",
+      "hypotheses": "The target fixes dimension three and base zero. Both fleets remain fixed while positive integer sides vary. Each player's shift is sampled independently and uniformly from the eight binary triples.",
+      "reviewer": "site-review-1HjwPmsHLCZJepo-9VYTxaiSFPlczn3f_s6UzImcQp4",
+      "scope": "An example in dimension three answers the author's existential question. Translating both origin sets by a prescribed integer base vector preserves coverage, stabilizers and all comparisons at the translated base.",
+      "source_statement": "The final paragraph of Problem Four asks whether two fixed nonperiodic fleets at a fixed base can have infinitely many changes of strict winner and an outcome sequence with no eventual period."
+    },
+    "dependencies": "Section One supplies fleet and game conventions. Section Seven supplies the window and balance conventions. Mathlib supplies integer finset intervals and products. The pinned proof is independent of the frozen target definitions.",
+    "domains": "Origins, lattice points and translations have three integer coordinates. Binary shift coordinates stand for zero and one. The natural side indices are bounded below by one in the conclusion, and candidate periods are positive integers.",
+    "nonvacuity": "The target gives the same pair for both cover and stabilizer properties, both signs, and the mismatch for every positive period. The fixed upstream existence theorem provides witnesses for the full conjunction.",
+    "preparer": "site-publication-ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
+    "reviewer": "site-review-1HjwPmsHLCZJepo-9VYTxaiSFPlczn3f_s6UzImcQp4",
+    "source_sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf",
+    "target_digest": "692cac5e7f2797445ae486416040a6dd2731fb4a85788f995d896937789e86cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrzej P. Kisielewicz"
+    ],
+    "locator": "arXiv:2611.09844v1, §8, Problem 4, final paragraph, beginning “For nonperiodic fleets, the polynomial argument is no longer available” (printed p. 29).",
+    "path": "README.md",
+    "prior_credit": "Kisielewicz posed the nonperiodic question in §8. The TrureTuring contributors give an affirmative answer in KisielewiczFleetWinners.exists_nonperiodic_fleets for a fixed pair in dimension three at base zero, with outcomes indexed by all positive integer window sides.",
+    "revision": "ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
+    "sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf"
+  },
+  "source_digest": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf",
+  "sources": {
+    "README.md": {
+      "sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Basic\nimport Mathlib.Data.Int.CardIntervalMod\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Tactic.FinCases\n\nopen Finset\nopen scoped BigOperators\n\nabbrev KisielewiczFleetGame.Origin := ℤ × ℤ × ℤ\nabbrev KisielewiczFleetGame.Shift := Bool × Bool × Bool\n\nopen KisielewiczFleetGame\n\ndef KisielewiczFleetGame.bit (b : Bool) : ℤ := if b then 1 else 0\n\ndef KisielewiczFleetGame.axis (a : ℕ) (s : Bool) : Finset ℤ :=\n  Ico (bit s) (bit s + (a : ℤ))\n\ndef KisielewiczFleetGame.box (a : ℕ) (s : Shift) : Finset Origin :=\n  (axis a s.1) ×ˢ ((axis a s.2.1) ×ˢ (axis a s.2.2))\n\nopen Classical in\n/-- The number of closed unit cubes contained in the shifted window of side a. -/\nnoncomputable def KisielewiczFleetGame.score (F : Set Origin) (a : ℕ) (s : Shift) : ℕ :=\n  ((box a s).filter (· ∈ F)).card\n\n/-- Wins minus losses over the 64 ordered pairs of shifts. -/\nnoncomputable def KisielewiczFleetGame.margin (F G : Set Origin) (a : ℕ) : ℤ :=\n  ∑ e : Shift × Shift, Int.sign ((score F a e.1 : ℤ) - (score G a e.2 : ℤ))\n\ndef KisielewiczFleetGame.Covers (origin point : Origin) : Prop :=\n  (origin.1 ≤ point.1 ∧ point.1 < origin.1 + 2) ∧\n  (origin.2.1 ≤ point.2.1 ∧ point.2.1 < origin.2.1 + 2) ∧\n  (origin.2.2 ≤ point.2.2 ∧ point.2.2 < origin.2.2 + 2)\n\ndef KisielewiczFleetGame.UniqueCover (F : Set Origin) : Prop :=\n  ∀ point, ∃! origin, origin ∈ F ∧ Covers origin point\n\ndef KisielewiczFleetGame.TrivialStabilizer (F : Set Origin) : Prop :=\n  ∀ dx dy dz : ℤ, (∀ x y z : ℤ,\n    ((x + dx, y + dy, z + dz) ∈ F ↔ (x, y, z) ∈ F)) →\n    dx = 0 ∧ dy = 0 ∧ dz = 0\n\n/-- The sign of the margin records a strict win for either fleet or equal win probabilities. -/\nnoncomputable def KisielewiczFleetGame.outcome (F G : Set Origin) (a : ℕ) : ℤ :=\n  Int.sign (margin F G a)\n\n/-- Kisielewicz, Problem 4, final question, in dimension three at base zero. -/\ndef wishpool_target_prop : Prop :=\n  ∃ F G : Set Origin,\n    UniqueCover F ∧ UniqueCover G ∧ TrivialStabilizer F ∧ TrivialStabilizer G ∧\n    (∀ B : ℕ, ∃ a b : ℕ, max 1 B ≤ a ∧ max 1 B ≤ b ∧\n      outcome F G a = 1 ∧ outcome F G b = -1) ∧\n    (∀ P : ℕ, 0 < P → ∀ B : ℕ, ∃ c : ℕ, max 1 B ≤ c ∧\n      outcome F G (c + P) ≠ outcome F G c)\n",
+    "state": "preparing",
+    "target_digest": "692cac5e7f2797445ae486416040a6dd2731fb4a85788f995d896937789e86cb"
+  },
+  "target_id": "proposition"
+}
