@@ -24,6 +24,30 @@
           "value": "第 7.3 节的周期船队在模 4 的两个奇数剩余类上分别达到稳定的胜负差。本题问，对于一对固定的非周期船队，仅改变窗口边长能否让严格胜者无限次易主，并使结果序列没有任何最终周期。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower face is included and a unit cube may touch the upper face. The minimum side is one. Even sides are included with zero outcome by Proposition Seven point One. A zero outcome may also reflect cancellation between wins and losses.",
+        "correspondence": {
+          "conclusion": "One pair has a strict win for each fleet at or above every cutoff and, for every positive period and cutoff, has a mismatch at or above that cutoff.",
+          "correspondence": "Equal weights on ordered shift pairs identify the sign of the signed margin with the comparison of winning probabilities. With zero outcomes omitted, infinitely many strict reversals are equivalent to both signs occurring arbitrarily far out. The period test retains all sides.",
+          "definitions": "A fleet is represented by its integer origins with exact lattice coverage. Nonperiodicity follows from trivial translation stabilizers. The score counts fully contained closed cubes. The outcome records the sign of the difference of the two winning counts.",
+          "hypotheses": "The target fixes dimension three and base zero. Both fleets remain fixed while positive integer sides vary. Each player's shift is sampled independently and uniformly from the eight binary triples.",
+          "reviewer": "site-review-1HjwPmsHLCZJepo-9VYTxaiSFPlczn3f_s6UzImcQp4",
+          "scope": "An example in dimension three answers the author's existential question. Translating both origin sets by a prescribed integer base vector preserves coverage, stabilizers and all comparisons at the translated base.",
+          "source_statement": "The final paragraph of Problem Four asks whether two fixed nonperiodic fleets at a fixed base can have infinitely many changes of strict winner and an outcome sequence with no eventual period."
+        },
+        "dependencies": "Section One supplies fleet and game conventions. Section Seven supplies the window and balance conventions. Mathlib supplies integer finset intervals and products. The pinned proof is independent of the frozen target definitions.",
+        "domains": "Origins, lattice points and translations have three integer coordinates. Binary shift coordinates stand for zero and one. The natural side indices are bounded below by one in the conclusion, and candidate periods are positive integers.",
+        "evidence": {
+          "audit_sha256": "abf8cfc96b6fe9b8f58b4fdf2459648d78370626ebdbf47f9f5a75cd75b1e7ca",
+          "owner_pull_request": 2,
+          "proposal_sha256": "1b121536f0c1fccb878a36a4fd7eb52e6128130d34f983ad6798876b6d8a052a"
+        },
+        "nonvacuity": "The target gives the same pair for both cover and stabilizer properties, both signs, and the mismatch for every positive period. The fixed upstream existence theorem provides witnesses for the full conjunction.",
+        "preparer": "site-publication-ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
+        "reviewer": "site-review-1HjwPmsHLCZJepo-9VYTxaiSFPlczn3f_s6UzImcQp4",
+        "source_sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf",
+        "target_digest": "692cac5e7f2797445ae486416040a6dd2731fb4a85788f995d896937789e86cb"
+      },
       "source": {
         "authors": [
           "Andrzej P. Kisielewicz"
@@ -34,7 +58,7 @@
         "revision": "ab7c1dc05edbd22270348f21207f4fef57eb6b9c",
         "sha256": "f79c9e2007eac2c5f6fb2ba1c9de91149b63f2abd308899d30b0227a5be904cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "692cac5e7f2797445ae486416040a6dd2731fb4a85788f995d896937789e86cb"
     }
   }
